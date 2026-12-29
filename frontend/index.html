@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Секретный сейф 2027. НЕ ПРИДИРАТЬСЯ!</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self';">
+  <link rel="stylesheet" href="css/velvet.css">
+</head>
+<body>
+  <canvas class="snow-canvas" data-snow-canvas aria-hidden="true"></canvas>
+
+  <header class="velvet-bar">
+    <div class="bar-inner">
+      <button class="secret-flake" type="button" data-secret-trigger aria-label="Снежинка">❄</button>
+      <span class="bar-label">Личный сейф · 2026 → 2027</span>
+      <span class="bar-status" data-lock-badge>🔒 Закрыто</span>
+    </div>
+  </header>
+
+  <!-- Этап 1: Кодовый замок сейфа -->
+  <main class="safe-gate" data-safe-gate>
+    <div class="safe-card" data-tilt-card>
+      <div class="safe-dial">
+        <div class="dial-ring"></div>
+        <span class="dial-icon">🔐</span>
+      </div>
+      <span class="eyebrow">Только для тебя, <b data-recipient-name>Пипа</b></span>
+      <h1 class="gate-title">Новогодний квест-сейф</h1>
+      <p class="gate-hint" data-code-hint>Подсказка: дата нашего начала (4 цифры — день и месяц)</p>
+
+      <div class="pin-dots" data-pin-dots>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="pin-error" data-pin-error hidden>Неверный шифр. Попробуй вспомнить нашу дату ✨</p>
+
+      <div class="keypad" data-keypad>
+        <button type="button" data-digit="1">1</button>
+        <button type="button" data-digit="2">2</button>
+        <button type="button" data-digit="3">3</button>
+        <button type="button" data-digit="4">4</button>
+        <button type="button" data-digit="5">5</button>
+        <button type="button" data-digit="6">6</button>
+        <button type="button" data-digit="7">7</button>
+        <button type="button" data-digit="8">8</button>
+        <button type="button" data-digit="9">9</button>
+        <button type="button" class="key-fn" data-key-clear>Сброс</button>
+        <button type="button" data-digit="0">0</button>
+        <button type="button" class="key-fn" data-key-back>⌫</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Этап 2: Открытое содержимое сейфа -->
+  <div class="vault-content" data-vault-content hidden>
+    <section class="vault-hero">
+      <div class="container">
+        <span class="gold-pill">✨ С Новым 2027 годом, <span data-recipient-name>Пипа</span></span>
+        <h2 class="vault-title" data-hero-headline>Каждый день с тобой — мой главный подарок.</h2>
+        <p class="vault-sub">Мы вместе уже:</p>
+        <div class="timer-grid" data-love-timer>
+          <div class="t-box"><strong data-t-days>0</strong><span>дней</span></div>
+          <div class="t-box"><strong data-t-hours>0</strong><span>часов</span></div>
+          <div class="t-box"><strong data-t-mins>0</strong><span>минут</span></div>
+          <div class="t-box"><strong data-t-secs>0</strong><span>секунд</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vault-section">
+      <div class="container">
+        <div class="sec-head">
+          <h3>Наши моменты в кадрах</h3>
+          <p>Нажми на любую фотографию, чтобы перевернуть её и прочитать секретную записку на обороте</p>
+        </div>
+        <div class="polaroid-grid" data-polaroid-grid></div>
+      </div>
+    </section>
+    <!-- Этап 3: Бокал шампанского — Загадай желание на 2027 -->
+    <section class="vault-section">
+      <div class="container">
+        <div class="champagne-card" data-tilt-card>
+          <div class="sec-head">
+            <h3>Бокал игристого на 2027 год</h3>
+            <p>Запиши своё главное желание на новый год и зажми палец на бокале, чтобы запечатать его пузырьками</p>
+          </div>
+
+          <div class="glass-stage">
+            <div class="champagne-glass" data-champagne-glass>
+              <div class="glass-bowl">
+                <div class="champagne-liquid" data-liquid-level></div>
+                <div class="bubbles-layer" data-bubbles-layer></div>
+              </div>
+              <div class="glass-stem"></div>
+              <div class="glass-base"></div>
+            </div>
+          </div>
+
+          <input class="velvet-input" type="text" placeholder="Моё желание на 2027 год..." maxlength="120" data-wish-input>
+          <button class="gold-hold-btn" type="button" data-hold-wish>✨ Зажать и загадать желание</button>
+          <p class="wish-sealed" data-wish-sealed hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этап 4: Стираемые пальцем золотые купоны -->
+    <section class="vault-section">
+      <div class="container">
+        <div class="sec-head">
+          <h3>Твои золотые билеты желаний</h3>
+          <p>Потри золотое напыление пальцем, чтобы открыть каждый подарок</p>
+        </div>
+        <div class="coupons-grid" data-coupons-grid></div>
+      </div>
+    </section>
+
+    <!-- Этап 5: Финальный конверт с сургучной печатью -->
+    <section class="vault-section">
+      <div class="container">
+        <div class="envelope-wrap" data-envelope-wrap>
+          <div class="envelope-flap"></div>
+          <button class="wax-seal" type="button" data-wax-seal>
+            <span>2027</span>
+            <small>Нажми, чтобы сломать печать</small>
+          </button>
+          <div class="letter-sheet" data-letter-sheet hidden>
+            <span class="letter-to">Для моей Пипы 🥂</span>
+            <p class="letter-body" data-letter-body></p>
+            <span class="letter-sign">С любовью, твой ❤️</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <canvas class="fireworks-canvas" data-fireworks-canvas aria-hidden="true"></canvas>
+  <!-- Скрытая мобильная админ-панель для iPhone (в <template> до ввода пароля) -->
+  <div class="modal-backdrop" data-admin-backdrop hidden></div>
+  <section class="admin-sheet" data-admin-modal aria-label="Настройка подарка" hidden>
+    <div class="sheet-head">
+      <h3>🔒 Мастерская подарка</h3>
+      <div class="sheet-actions">
+        <button class="btn-outline" type="button" data-admin-logout hidden>Выйти</button>
+        <button class="btn-close" type="button" data-close-admin aria-label="Закрыть">✕</button>
+      </div>
+    </div>
+
+    <form class="auth-form" data-admin-login-form>
+      <p class="auth-note">Вход для владельца подарка (после 3 ошибок блокировка на 60 сек.)</p>
+      <input class="velvet-input" type="password" placeholder="Пароль администратора" required data-admin-pass>
+      <p class="pin-error" data-admin-error hidden></p>
+      <button class="gold-btn" type="submit">Войти</button>
+    </form>
+
+    <div class="admin-scroll" data-admin-mount></div>
+  </section>
+
+  <template data-admin-template>
+    <div class="admin-body">
+      <div class="admin-box">
+        <h4>1. Загрузить фото с iPhone (можно сразу пачкой)</h4>
+        <label class="gold-btn file-label">
+          📸 Выбрать фото из галереи iPhone
+          <input type="file" accept="image/*" multiple data-upload-photos hidden>
+        </label>
+        <p class="small-hint" data-upload-status>Фото автоматически сжимаются под экран смартфона.</p>
+        <div class="admin-photo-list" data-admin-photo-list></div>
+      </div>
+
+      <form class="admin-box" data-settings-form>
+        <h4>2. Настройки сейфа, купонов и письма</h4>
+        <label class="field-lbl">Обращение к ней</label>
+        <input class="velvet-input" type="text" name="recipient" maxlength="30" required>
+
+        <label class="field-lbl">4-значный шифр сейфа (сейчас 0607)</label>
+        <input class="velvet-input" type="text" name="pin" pattern="[0-9]{4}" maxlength="4" required>
+
+        <label class="field-lbl">Дата начала отношений (для таймера)</label>
+        <input class="velvet-input" type="date" name="startDate" required>
+
+        <label class="field-lbl">Заголовок внутри сейфа</label>
+        <input class="velvet-input" type="text" name="headline" maxlength="90" required>
+
+        <label class="field-lbl">Купон №1 / №2 / №3 (каждый с новой строки)</label>
+        <textarea class="velvet-input" name="coupons" rows="3" maxlength="300" required></textarea>
+
+        <label class="field-lbl">Новогоднее письмо в конверте</label>
+        <textarea class="velvet-input" name="letter" rows="4" maxlength="900" required></textarea>
+
+        <button class="gold-btn" type="submit">Сохранить настройки</button>
+      </form>
+
+      <div class="admin-box">
+        <h4>3. Готовый файл для GitHub Pages</h4>
+        <p class="small-hint">Когда добавишь все фото с iPhone, скачай файл <b>gift-data.js</b> и замени его в папке <b>frontend/js/</b>, чтобы подарок открылся на её телефоне с фото.</p>
+        <div class="btn-row">
+          <button class="btn-outline" type="button" data-export-js>⬇ Скачать gift-data.js</button>
+          <button class="btn-outline btn-warn" type="button" data-reset-gift>Сбросить всё</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/gift-data.js" defer></script>
+  <script src="js/safe.js" defer></script>
+</body>
+</html>

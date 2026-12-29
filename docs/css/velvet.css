@@ -1,0 +1,395 @@
+:root {
+  --bg: #080a11;
+  --velvet: #101422;
+  --glass: rgba(22, 27, 44, 0.72);
+  --gold: #e5c687;
+  --gold-bright: #f7e3b5;
+  --gold-dim: rgba(229, 198, 135, 0.28);
+  --ink: #f6f4ef;
+  --muted: #9ea4b8;
+  --crimson: #8f1d2c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #171d33 0%, var(--bg) 68%);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.snow-canvas, .fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.fireworks-canvas { z-index: 95; }
+
+.velvet-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(8, 10, 17, 0.78);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.bar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  height: 54px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.secret-flake {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  user-select: none;
+}
+.bar-label { color: var(--muted); font-weight: 500; }
+.bar-status { color: var(--gold); font-weight: 600; font-size: 12px; }
+
+/* Экран кодового сейфа */
+.safe-gate {
+  position: relative;
+  z-index: 5;
+  min-height: calc(100vh - 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.safe-card {
+  width: min(390px, 100%);
+  background: var(--glass);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--gold-dim);
+  border-radius: 30px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease-out;
+}
+
+.safe-dial {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #2a314d, #0d101b);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 28px rgba(229, 198, 135, 0.22);
+}
+.dial-ring {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-dim);
+  animation: spinSlow 18s linear infinite;
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.dial-icon { font-size: 28px; position: relative; z-index: 1; }
+
+.eyebrow { display: block; font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+.gate-title { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.gate-hint { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+.pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.pin-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  transition: background 0.2s, transform 0.2s;
+}
+.pin-dots span.is-filled { background: var(--gold); transform: scale(1.15); box-shadow: 0 0 10px var(--gold); }
+.pin-error { font-size: 12.5px; color: #fca5a5; margin-bottom: 12px; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keypad button {
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(229, 198, 135, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.keypad button:active { background: var(--gold); color: #111; transform: scale(0.96); }
+.keypad .key-fn { font-size: 13px; color: var(--gold); }
+/* Открытый сейф */
+.vault-content { position: relative; z-index: 5; padding-bottom: 64px; }
+.vault-content[hidden], [hidden] { display: none !important; }
+.container { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+
+.vault-hero { text-align: center; padding: 44px 0 28px; }
+.gold-pill {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  background: rgba(229, 198, 135, 0.14);
+  border: 1px solid var(--gold-dim);
+  padding: 5px 14px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+.vault-title { font-size: clamp(26px, 5vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+.vault-sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+.timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 0 auto; }
+.t-box {
+  background: var(--glass);
+  border: 1px solid var(--gold-dim);
+  border-radius: 16px;
+  padding: 12px 8px;
+}
+.t-box strong { display: block; font-size: 22px; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+.t-box span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.vault-section { padding: 28px 0; }
+.sec-head { text-align: center; margin-bottom: 20px; }
+.sec-head h3 { font-size: 22px; margin-bottom: 6px; color: var(--gold-bright); }
+.sec-head p { font-size: 13.5px; color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+/* Двусторонние 3D-полароиды */
+.polaroid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; perspective: 1200px; }
+.polaroid-card { height: 320px; cursor: pointer; position: relative; }
+.polaroid-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.polaroid-card.is-flipped .polaroid-inner { transform: rotateY(180deg); }
+
+.polaroid-front, .polaroid-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+.polaroid-front { background: #f8f6f0; color: #16161a; }
+.polaroid-photo {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e5e2d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid-caption { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
+.polaroid-date { font-size: 11.5px; color: #6b6b73; }
+
+.polaroid-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #1b2138, #0f1322);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 22px;
+  gap: 10px;
+}
+.polaroid-back p { font-size: 15px; line-height: 1.55; color: var(--gold-bright); }
+.polaroid-back small { font-size: 11px; color: var(--muted); }
+
+/* Интерактивный бокал шампанского */
+.champagne-card {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--gold-dim);
+  border-radius: 26px;
+  padding: 26px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.glass-stage { height: 150px; display: flex; align-items: center; justify-content: center; }
+.champagne-glass { display: flex; flex-direction: column; align-items: center; }
+.glass-bowl {
+  width: 52px;
+  height: 92px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-top: none;
+  border-radius: 0 0 26px 26px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+.champagne-liquid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  background: linear-gradient(180deg, #f7e3b5, #d4a64a);
+  transition: height 0.25s ease;
+}
+.glass-stem { width: 3px; height: 34px; background: rgba(255, 255, 255, 0.55); }
+.glass-base { width: 38px; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.65); }
+.bubble-dot { position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: #fffbeb; animation: riseUp 1.2s ease-out forwards; }
+@keyframes riseUp { to { transform: translateY(-82px); opacity: 0; } }
+
+.velvet-input {
+  width: 100%;
+  background: rgba(8, 10, 17, 0.72);
+  border: 1px solid var(--gold-dim);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.velvet-input:focus { border-color: var(--gold); }
+
+.gold-hold-btn, .gold-btn {
+  background: linear-gradient(135deg, #f3dca6, #cfa552);
+  color: #14120e;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 8px 24px rgba(229, 198, 135, 0.28);
+}
+.gold-hold-btn:active, .gold-btn:active { transform: scale(0.97); }
+.wish-sealed { font-size: 13.5px; color: var(--gold-bright); font-weight: 600; }
+
+/* Стираемые пальцем золотые купоны (Scratch) */
+.coupons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.coupon-card {
+  position: relative;
+  height: 136px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1b2238, #101524);
+  border: 1px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+.coupon-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 6px; }
+.coupon-text { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+/* Конверт с сургучной печатью */
+.envelope-wrap {
+  background: linear-gradient(160deg, #191f36, #0d111e);
+  border: 1px solid var(--gold-dim);
+  border-radius: 26px;
+  padding: 36px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.wax-seal {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b91c1c, #7f1d1d 70%, #450a0a 100%);
+  border: 3px solid var(--gold);
+  color: var(--gold-bright);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s;
+}
+.wax-seal span { font-size: 22px; font-weight: 800; letter-spacing: 0.04em; }
+.wax-seal small { font-size: 10px; opacity: 0.88; max-width: 82px; line-height: 1.2; }
+.wax-seal:active { transform: scale(0.94); }
+
+.letter-sheet {
+  background: #f9f6ee;
+  color: #191816;
+  border-radius: 18px;
+  padding: 26px 22px;
+  text-align: left;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  animation: letterRise 0.5s ease-out;
+}
+@keyframes letterRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.letter-to { display: block; font-size: 17px; font-weight: 700; color: var(--crimson); margin-bottom: 12px; }
+.letter-body { font-size: 15px; line-height: 1.65; white-space: pre-line; margin-bottom: 16px; }
+.letter-sign { display: block; text-align: right; font-weight: 700; color: #4a453c; }
+
+/* Скрытая админ-панель */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(4, 6, 12, 0.78); backdrop-filter: blur(8px); z-index: 70; }
+.admin-sheet {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 94vw);
+  max-height: 88vh;
+  background: #121626;
+  border: 1px solid var(--gold-dim);
+  border-radius: 24px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+}
+.sheet-head { padding: 16px 20px; border-bottom: 1px solid var(--gold-dim); display: flex; justify-content: space-between; align-items: center; }
+.sheet-actions, .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-outline { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--gold-dim); color: var(--gold-bright); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.btn-warn { border-color: rgba(248, 113, 113, 0.4); color: #fca5a5; }
+.btn-close { background: rgba(255, 255, 255, 0.08); border: none; color: var(--ink); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+
+.auth-form { padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; }
+.auth-note, .small-hint { font-size: 12.5px; color: var(--muted); }
+.admin-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+.admin-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+.admin-box { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--gold-dim); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.field-lbl { font-size: 12px; color: var(--gold); margin-top: 4px; }
+.file-label { text-align: center; display: block; }
+
+.admin-photo-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.admin-photo-item { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--gold-dim); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.admin-photo-top { display: flex; gap: 10px; align-items: center; }
+.admin-photo-top img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
